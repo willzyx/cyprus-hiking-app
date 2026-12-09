@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn layer-menu thumbnail, not taken from map tiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Pale land and forest with contour lines round a hill, in OpenTopoMap-like colours. -->
+    <path android:fillColor="#EEF0D6" android:pathData="M0,0h48v48h-48z" />
+    <path android:fillColor="#C7DDA8" android:pathData="M0,14c6,-2 12,2 14,8c2,7 -2,12 -6,16c-3,3 -6,5 -8,6z" />
+    <path android:strokeColor="#C49A6C" android:strokeWidth="0.7"
+        android:pathData="M15,19C15,8 25,3 33,5C42,7 47,15 45,23C43,32 34,36 25,34C18,32 15,27 15,19z" />
+    <path android:strokeColor="#B5845A" android:strokeWidth="1.2"
+        android:pathData="M20,19C20,11 27,8 33,9C39,10 42,16 40,22C38,28 32,30 26,29C22,28 20,24 20,19z" />
+    <path android:strokeColor="#C49A6C" android:strokeWidth="0.7"
+        android:pathData="M25,19C25,14 29,12 33,13C37,14 37,18 36,21C35,24 31,25 28,24C26,23 25,21 25,19z" />
+    <path android:strokeColor="#C49A6C" android:strokeWidth="0.7"
+        android:pathData="M29.5,18.5C29.5,16.5 31,16 32.5,16.5C33.5,17 33.5,19 32.5,20C31.5,20.8 29.5,20.3 29.5,18.5z" />
+    <path android:strokeColor="#C49A6C" android:strokeWidth="0.7"
+        android:pathData="M0,42C10,38 19,43 30,40C38,38 43,42 48,41 M8,48C16,45 26,48 34,46C40,45 44,47 48,47" />
+    <!-- Stream and a track. -->
+    <path android:strokeColor="#6FA8DC" android:strokeWidth="1.1" android:strokeLineCap="round"
+        android:pathData="M12,48C14,42 12,37 17,33C21,30 22,26 21,22" />
+    <path android:strokeColor="#7A6A55" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M-2,30C8,28 12,20 9,12C7,6 12,1 18,-2" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M-2,30C8,28 12,20 9,12C7,6 12,1 18,-2" />
+</vector>

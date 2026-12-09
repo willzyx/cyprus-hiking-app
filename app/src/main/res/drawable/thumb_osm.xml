@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn layer-menu thumbnail, not taken from map tiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Land, forest, sea and a few buildings, in OpenStreetMap-like colours. -->
+    <path android:fillColor="#F2EFE9" android:pathData="M0,0h48v48h-48z" />
+    <path android:fillColor="#ADD19E" android:pathData="M0,0h19c2,5 -1,10 -6,12c-5,2 -8,1 -13,4z" />
+    <path android:fillColor="#AAD3DF" android:pathData="M48,27c-6,1 -10,5 -13,10c-3,5 -8,8 -14,11h27z" />
+    <path android:fillColor="#D9D0C9" android:pathData="M27,9h5v4h-5z M34,10h4v5h-4z M28,15h4v3h-4z M36,18h5v3h-5z M6,24h4v3h-4z M11,25h3v4h-3z" />
+    <!-- Minor roads. -->
+    <path android:strokeColor="#CFC8BE" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M24,0C25,10 31,14 44,21 M7,30C13,34 17,40 16,48" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round"
+        android:pathData="M24,0C25,10 31,14 44,21 M7,30C13,34 17,40 16,48" />
+    <!-- Main road. -->
+    <path android:strokeColor="#C99B6B" android:strokeWidth="4.4" android:strokeLineCap="round"
+        android:pathData="M-2,39C9,35 15,25 24,23C33,21 40,11 50,6" />
+    <path android:strokeColor="#FCD6A4" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M-2,39C9,35 15,25 24,23C33,21 40,11 50,6" />
+</vector>

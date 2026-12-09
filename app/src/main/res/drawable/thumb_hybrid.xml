@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn layer-menu thumbnail, not taken from map tiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Fields, scrub and a coastline, in aerial-photo-like colours. -->
+    <path android:fillColor="#56623F" android:pathData="M0,0h48v48h-48z" />
+    <path android:fillColor="#7D7351" android:pathData="M3,3l12,-1l2,10l-12,2z M22,4l10,1l-1,8l-10,-1z M5,18l9,-1l1,8l-10,1z" />
+    <path android:fillColor="#8E805C" android:pathData="M34,5l9,2l-2,8l-8,-2z M18,16l9,1l-2,7l-8,-1z" />
+    <path android:fillColor="#3E4D2E" android:pathData="M0,28c5,-3 10,-1 13,3c3,4 1,9 -3,12c-4,3 -8,3 -10,5z M30,16c4,-2 9,0 10,4c1,4 -3,7 -7,6c-4,-1 -5,-7 -3,-10z" />
+    <path android:fillColor="#2F6E80" android:pathData="M48,22c-7,2 -11,7 -14,13c-3,6 -9,10 -16,13h30z" />
+    <path android:fillColor="#1D4462" android:pathData="M48,27c-5,2 -8,6 -10,11c-2,5 -7,8 -12,10h22z" />
+    <path android:strokeColor="#CDBB8E" android:strokeWidth="1.3"
+        android:pathData="M48,22c-7,2 -11,7 -14,13c-3,6 -9,10 -16,13" />
+    <!-- Roads and place markers on top, as on the hybrid map. -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1" android:strokeLineCap="round"
+        android:pathData="M20,0C21,8 26,13 36,15 M4,22C10,26 14,31 12,40" />
+    <path android:strokeColor="#3A3320" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M-2,36C9,33 15,25 23,22C31,19 38,10 50,5" />
+    <path android:strokeColor="#F2D16B" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M-2,36C9,33 15,25 23,22C31,19 38,10 50,5" />
+    <path android:fillColor="#FFFFFF" android:pathData="M26,28h12v2.5h-12z M8,9h9v2.5h-9z" />
+</vector>

@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.CyprusHiking" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFDDDDDD</item>
+    </style>
+</resources>

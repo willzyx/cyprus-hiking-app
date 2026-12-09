@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two peaks with a trail band: purple for walked, orange for still ahead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFE8F0E4"
+        android:pathData="M28,72 L46,40 L56,56 L64,46 L80,72 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFEF6C00"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,80 C62,74 70,76 78,70" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFAB47BC"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,78 C38,84 46,84 54,80" />
+</vector>
