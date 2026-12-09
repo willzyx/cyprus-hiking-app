@@ -155,7 +155,7 @@ fun MapScreen(vm: MainViewModel) {
     Box(Modifier.fillMaxSize()) {
         MapLibreView(Modifier.fillMaxSize()) { view, map, style ->
             val mc = MapController(
-                context, map, style,
+                context, view, map, style,
                 initialCamera = vm.savedCamera,
                 onHit = vm::onMapHit,
                 onFollowDismissed = vm::onFollowDismissed,

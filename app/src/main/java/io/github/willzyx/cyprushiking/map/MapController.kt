@@ -2,19 +2,23 @@ package io.github.willzyx.cyprushiking.map
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.PointF
 import android.graphics.RectF
 import android.location.Location
+import android.view.MotionEvent
 import io.github.willzyx.cyprushiking.geo.Geo
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.gestures.MoveGestureDetector
 import org.maplibre.android.location.LocationComponentActivationOptions
 import org.maplibre.android.location.LocationComponentOptions
 import org.maplibre.android.location.OnCameraTrackingChangedListener
 import org.maplibre.android.location.modes.CameraMode
 import org.maplibre.android.location.modes.RenderMode
 import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.Layer
@@ -41,6 +45,7 @@ sealed interface MapHit {
 
 class MapController(
     context: Context,
+    view: MapView,
     private val map: MapLibreMap,
     private val style: Style,
     initialCamera: CameraPosition?,
@@ -94,7 +99,37 @@ class MapController(
             override fun onCameraTrackingDismissed() = onFollowDismissed()
             override fun onCameraTrackingChanged(currentMode: Int) {}
         })
+        // After the location component's own move listener, which ends following first.
+        catchUpOnDragStart(view)
         reportCamera()
+    }
+
+    /**
+     * MapLibre starts a drag on the event where the finger passes its 4 dp threshold, but moves the
+     * map only from the next event on. So the map starts a frame late and then stays behind the
+     * finger by all it travelled until then. This moves the map by that distance as the drag starts.
+     */
+    @SuppressLint("ClickableViewAccessibility")  // only watches where the finger went down
+    private fun catchUpOnDragStart(view: MapView) {
+        var down: PointF? = null
+        view.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> down = PointF(event.x, event.y)
+                // With two fingers the drag follows the point between them, not a finger.
+                MotionEvent.ACTION_POINTER_DOWN -> down = null
+            }
+            false
+        }
+        map.addOnMoveListener(object : MapLibreMap.OnMoveListener {
+            override fun onMoveBegin(detector: MoveGestureDetector) {
+                val from = down ?: return
+                down = null
+                val to = detector.focalPoint
+                map.scrollBy(to.x - from.x, to.y - from.y)
+            }
+            override fun onMove(detector: MoveGestureDetector) {}
+            override fun onMoveEnd(detector: MoveGestureDetector) {}
+        })
     }
 
     val cameraPosition: CameraPosition get() = map.cameraPosition
