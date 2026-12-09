@@ -201,7 +201,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val json = bands ?: return
         val s = _state.value.settings
         val a = json.statusOnly.visible(s.showTodo, s.showDone)
-        val b = json.withElevation.visible(s.showTodo, s.showDone)
+        val b = json.elevation.visible(s.showTodo, s.showDone)
         _state.update { st -> st.copy(mapData = st.mapData?.copy(bandsA = a, bandsB = b)) }
     }
 

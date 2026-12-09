@@ -5,7 +5,7 @@ An Android app that combines the two maps
 [cyprus-geozones](https://willzyx.github.io/cyprus-geozones/) into one:
 
 - every trail is drawn as a ±50 m band, purple when done and orange when not;
-- from zoom 13, elevation colours show inside the bands;
+- from zoom 13 the bands show elevation colours instead; done or not done stays in the colour of the centre line;
 - the panel shows your progress, the nearest trail ("On trail …" or the distance to it) and the nearest drone geozone;
 - inside a geozone the panel shows a red warning.
 

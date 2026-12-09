@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.willzyx.cyprushiking"
         minSdk = 36
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // The owner's phone is 64-bit ARM; the emulator build adds x86_64.
         ndk { abiFilters += if (forEmulator) listOf("arm64-v8a", "x86_64") else listOf("arm64-v8a") }
     }

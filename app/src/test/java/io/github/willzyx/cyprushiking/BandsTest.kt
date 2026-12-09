@@ -1,6 +1,7 @@
 package io.github.willzyx.cyprushiking
 
 import io.github.willzyx.cyprushiking.geo.Bands
+import io.github.willzyx.cyprushiking.geo.Elevation
 import io.github.willzyx.cyprushiking.geo.GeoJson
 import io.github.willzyx.cyprushiking.model.Status
 import io.github.willzyx.cyprushiking.model.Trail
@@ -65,7 +66,7 @@ class BandsTest {
         val lat = 35.0
         for ((name, pieces) in listOf(
             "statusOnly" to result.statusOnly.both,
-            "withElevation" to result.withElevation.both,
+            "elevation" to result.elevation.both,
         )) {
             for (i in pieces.indices) for (j in i + 1 until pieces.size) {
                 val a = pieces[i].geometry
@@ -79,12 +80,41 @@ class BandsTest {
                 result.statusOnly.doneOnly.map { it.geometry }), lat)
             assertEquals(name, bands, covered, bands * 1e-4)
         }
-        // Every trail with elevation gets elevation-colored pieces.
-        val colored = result.withElevation.both.filter { it.color !in Bands.STATUS_BAND_COLOR.values }.map { it.trailId }.toSet()
-        assertEquals(trails.filter { it.elevations != null }.map { it.id }.toSet(), colored)
+        // Every trail with elevation gets elevation-colored pieces, and only those.
+        val withElevation = trails.filter { it.elevations != null }.map { it.id }.toSet()
+        val (statusColored, colored) = result.elevation.both.partition { it.color in Bands.STATUS_BAND_COLOR.values }
+        assertEquals(withElevation, colored.map { it.trailId }.toSet())
+        val leftover = statusColored.map { it.trailId }.filter { it in withElevation }
+        assertTrue("status-colored pieces of trails with elevation: $leftover", leftover.isEmpty())
 
-        val json = GeoJson.bands(result.withElevation.both)
+        val json = GeoJson.bands(result.elevation.both)
         assertEquals("FeatureCollection", JSONObject(json).getString("type"))
-        println("withElevation GeoJSON: ${json.length / 1024} KiB, ${result.withElevation.both.size} pieces")
+        println("elevation GeoJSON: ${json.length / 1024} KiB, ${result.elevation.both.size} pieces")
+    }
+
+    @Test
+    fun elevationFillsTheWholeBand() {
+        // 1 km east-west at 35° N, climbing 100 m.
+        val lat = 35.0
+        val dLon = 1000 / (6371008.8 * PI / 180 * kotlin.math.cos(lat * PI / 180))
+        val n = 11
+        val trail = Trail(
+            id = "climb",
+            status = Status.DONE,
+            props = TrailProps("climb", null, null, null, null, null, null, null, false, null),
+            lines = listOf((0 until n).map { i -> doubleArrayOf(33.0 + dLon * i / (n - 1), lat, 10.0 * i) }),
+            elevations = listOf(DoubleArray(n) { i -> 10.0 * i }),
+            waypoints = emptyList(),
+        )
+        val result = Bands.build(listOf(trail))
+        val pieces = result.elevation.both
+        assertTrue(pieces.size > 1)
+        assertTrue(pieces.all { it.color in Elevation.COLORS })
+
+        val covered = UnaryUnionOp.union(pieces.map { it.geometry })
+        val expected = 1000 * 100 + PI * 50 * 50
+        assertEquals(expected, areaM2(covered, lat), expected * 0.01)
+        val band = result.statusOnly.both.single().geometry
+        assertEquals(0.0, areaM2(band.symDifference(covered), lat), 1.0)
     }
 }

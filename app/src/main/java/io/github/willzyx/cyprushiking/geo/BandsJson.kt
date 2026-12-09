@@ -19,10 +19,10 @@ class BandVariants(val todoOnly: String, val doneOnly: String, val both: String)
     internal val all get() = listOf(todoOnly, doneOnly, both)
 }
 
-/** The bands as the map draws them: [statusOnly] below the elevation zoom, [withElevation] from it. */
-class BandsJson(val statusOnly: BandVariants, val withElevation: BandVariants) {
+/** The bands as the map draws them: [statusOnly] below the elevation zoom, [elevation] from it. */
+class BandsJson(val statusOnly: BandVariants, val elevation: BandVariants) {
     companion object {
-        fun of(result: Bands.Result) = BandsJson(variants(result.statusOnly), variants(result.withElevation))
+        fun of(result: Bands.Result) = BandsJson(variants(result.statusOnly), variants(result.elevation))
 
         private fun variants(set: Bands.BandSet) =
             BandVariants(GeoJson.bands(set.todoOnly), GeoJson.bands(set.doneOnly), GeoJson.bands(set.both))
@@ -58,7 +58,7 @@ class BandsCache(private val dir: File) {
         val tmp = File(dir, f.name + ".tmp")
         try {
             DataOutputStream(GZIPOutputStream(tmp.outputStream().buffered(), 1 shl 16)).use { out ->
-                (json.statusOnly.all + json.withElevation.all).forEach { s ->
+                (json.statusOnly.all + json.elevation.all).forEach { s ->
                     val bytes = s.toByteArray(Charsets.UTF_8)
                     out.writeInt(bytes.size)
                     out.write(bytes)
@@ -75,6 +75,6 @@ class BandsCache(private val dir: File) {
     companion object {
         private const val TAG = "BandsCache"
         /** Bump when the band geometry or its GeoJSON changes. */
-        private const val VERSION = 1
+        private const val VERSION = 2
     }
 }

@@ -22,13 +22,12 @@ import kotlin.math.cos
  * band covers a todo one, and inside a band the elevation band covers the status band.
  *
  * Shapes are buffered in metres in a local projection around each trail, so they are true to scale
- * at every zoom, then flattened in the website's drawing order: todo trails first, then done ones;
- * per trail its ±50 m status band, then its ±25 m elevation levels from low to high. Each new shape
- * is cut out of every shape placed before it.
+ * at every zoom, then flattened in the website's drawing order: todo trails first, then done ones.
+ * Zoomed out, each trail is its ±50 m status band; zoomed in, the same band is split into its
+ * elevation levels, from low to high. Each new shape is cut out of every shape placed before it.
  */
 object Bands {
     const val BAND_RADIUS_M = 50.0
-    const val ELEVATION_RADIUS_M = 25.0
     /** Track simplification before buffering; far below what a 100 m band can show. */
     private const val SIMPLIFY_M = 2.0
 
@@ -48,32 +47,31 @@ object Bands {
     }
 
     class Result(
-        /** Status bands only: below the elevation zoom. */
+        /** Status bands: below the elevation zoom. */
         val statusOnly: BandSet,
-        /** Status bands with the elevation bands inside them. */
-        val withElevation: BandSet,
+        /** The same bands in elevation colours over their whole width; a trail without elevation keeps its status band. */
+        val elevation: BandSet,
     )
 
     private val factory = GeometryFactory()
     private val bufferParams = BufferParameters(4, BufferParameters.CAP_ROUND, BufferParameters.JOIN_ROUND, 5.0)
 
     fun build(trails: List<Trail>): Result {
-        // Per trail, in parallel: its status band, and its status band and elevation levels
-        // flattened among themselves.
-        class Shapes(val status: Piece, val all: List<Piece>)
+        // Per trail, in parallel: its status band, and its elevation levels flattened among
+        // themselves.
+        class Shapes(val status: Piece, val elevation: List<Piece>)
         val shapes: List<Shapes> = trails.parallelStream().map { trail ->
             val proj = LocalProjection.around(trail.lines)
-            val band = buffer(trail.lines, BAND_RADIUS_M, proj)
-            val statusPiece = Piece(band, STATUS_BAND_COLOR.getValue(trail.status), trail.id, trail.status)
             val levels = Elevation.levels(trail).mapIndexedNotNull { k, runs ->
                 if (runs.isEmpty()) null
-                else Piece(buffer(runs, ELEVATION_RADIUS_M, proj), Elevation.COLORS[k], trail.id, trail.status)
+                else Piece(buffer(runs, BAND_RADIUS_M, proj), Elevation.COLORS[k], trail.id, trail.status)
             }
-            // The levels cover the middle of the status band: cut their union out of it once
-            // rather than each level in turn.
-            val flatLevels = flatten(levels)
-            val rest = if (flatLevels.isEmpty()) band else difference(band, OverlayNGRobust.union(flatLevels.map { it.geometry }))
-            Shapes(statusPiece, listOf(Piece(rest, statusPiece.color, trail.id, trail.status)) + flatLevels)
+            // With levels, the band is their union rather than a buffer of the whole track: the
+            // runs are simplified one by one, so only then do the levels cover the band exactly.
+            val band = if (levels.isEmpty()) buffer(trail.lines, BAND_RADIUS_M, proj)
+            else OverlayNGRobust.union(levels.map { it.geometry })
+            val statusPiece = Piece(band, STATUS_BAND_COLOR.getValue(trail.status), trail.id, trail.status)
+            Shapes(statusPiece, if (levels.isEmpty()) listOf(statusPiece) else flatten(levels))
         }.toList()
         val todo = shapes.filter { it.status.status == Status.TODO }
         val done = shapes.filter { it.status.status == Status.DONE }
@@ -93,7 +91,7 @@ object Bands {
             val todoUnderDone = todoOnly.chunked(8).parallelStream().map { cut(it, doneBands) }.toList().flatten()
             return BandSet(todoOnly, doneOnly, todoUnderDone + doneOnly)
         }
-        return Result(statusOnly = set { listOf(it.status) }, withElevation = set { it.all })
+        return Result(statusOnly = set { listOf(it.status) }, elevation = set { it.elevation })
     }
 
     /** [pieces] minus every cutter that reaches them; empty pieces are dropped. */
